@@ -1,0 +1,134 @@
+{
+  "title": "Tylö Dampfdusche Lokal",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tylö Dampfdusche Lokal",
+        "description": "Wähle dein Tylö Elite im lokalen Netzwerk aus oder gib seine Adresse manuell ein.",
+        "data": {
+          "device": "Tylö-Gerät"
+        }
+      },
+      "confirm": {
+        "title": "Tylö Dampfdusche Lokal konfigurieren",
+        "description": "Bestätige die Auswahl oder gib die lokale Adresse und den UDP-Port des Elite ein.",
+        "data": {
+          "host": "Host / IP-Adresse",
+          "port": "UDP-Port",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "device_not_found": "Das ausgewählte Tylö-Gerät ist nicht mehr erreichbar.",
+      "invalid_host": "Gib die lokale Adresse des Elite ein.",
+      "invalid_port": "Gib einen UDP-Port zwischen 1 und 65535 ein."
+    },
+    "abort": {
+      "already_configured": "Dieses Tylö-Gerät ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dampfdusche konfigurieren",
+        "description": "Verbindung, LED-Treiber und Wartungsintervall einstellen.",
+        "data": {
+          "host": "Host / IP-Adresse",
+          "name": "Name",
+          "experimental_aroma": "Experimentell: Dampf-Aroma-Steuerung aktivieren (Eucalyptus-Test)",
+          "debug_recording": "Debug-Aufzeichnung (UDP-Verkehr zur Fehlersuche)",
+          "port": "UDP-Port",
+          "led_driver": "LED-Treiber für das Zusatzlicht",
+          "maintenance_interval_days": "Wartungsintervall (Tage)"
+        },
+        "data_description": {
+          "led_driver": "Wähle den bereits eingebundenen Treiber. Leere das Feld, um ihn zu lösen.",
+          "maintenance_interval_days": "Leer oder 0 deaktiviert die Anzeige. Die Frist beginnt bei der ersten Aktivierung."
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Gib die lokale Adresse des Elite ein.",
+      "invalid_port": "Gib einen UDP-Port zwischen 1 und 65535 ein.",
+      "invalid_led_driver": "Wähle die aktive Licht- oder Schalter-Entität des LED-Treibers.",
+      "invalid_interval": "Gib eine ganze Anzahl Kalendertage ein."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tank_water_temperature": {
+        "name": "Tankwassertemperatur"
+      },
+      "system_runtime": {
+        "name": "Gesamtbetriebszeit"
+      },
+      "tank_water_level": {
+        "name": "Tankfüllstand",
+        "state": {
+          "low": "Niedrig",
+          "medium": "Mittel",
+          "high": "Hoch",
+          "undetermined": "Unbekannt"
+        }
+      },
+      "operating_state": {
+        "name": "Betriebszustand",
+        "state": {
+          "off": "Aus",
+          "steam": "Dampfbetrieb",
+          "standby": "Standby",
+          "drying": "Trocknen",
+          "cleaning": "Reinigen",
+          "descaling": "Entkalken"
+        }
+      },
+      "cleanup_count": {
+        "name": "Reinigungszähler"
+      },
+      "error_log": {
+        "name": "Fehlerprotokoll",
+        "state_attributes": {
+          "entries": {
+            "name": "Einträge"
+          }
+        }
+      },
+      "next_maintenance": {
+        "name": "Nächste Wartung"
+      }
+    },
+    "light": {
+      "main_light": {
+        "name": "Hauptlicht"
+      },
+      "aux_light": {
+        "name": "Zusatzbeleuchtung"
+      },
+      "external_light": {
+        "name": "Zusatzlicht LED-Treiber"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "panel_light": {
+        "name": "Zusatzlicht am Panel"
+      },
+      "maintenance_due": {
+        "name": "Wartung fällig"
+      }
+    },
+    "button": {
+      "mark_serviced": {
+        "name": "Wartung durchgeführt"
+      }
+    }
+  },
+  "exceptions": {
+    "led_driver_unavailable": {
+      "message": "Der ausgewählte LED-Treiber ist nicht verfügbar."
+    }
+  }
+}

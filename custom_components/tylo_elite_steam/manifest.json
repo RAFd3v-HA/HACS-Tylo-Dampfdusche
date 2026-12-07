@@ -1,0 +1,13 @@
+{
+  "domain": "tylo_elite_steam",
+  "name": "Tylö Dampfdusche Lokal",
+  "codeowners": [],
+  "config_flow": true,
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "loggers": [
+    "custom_components.tylo_elite_steam"
+  ],
+  "requirements": [],
+  "version": "0.1.0"
+}

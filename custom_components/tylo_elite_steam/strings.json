@@ -1,0 +1,134 @@
+{
+  "title": "Tylö Dampfdusche Lokal",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tylö Dampfdusche Lokal",
+        "description": "Select your Tylo Elite controller discovered on the network, or add it manually.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "confirm": {
+        "title": "Configure Tylö Dampfdusche Lokal",
+        "description": "Enter connection details for your Tylo Elite controller.",
+        "data": {
+          "host": "Host / IP address",
+          "port": "UDP port",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "device_not_found": "Selected device is no longer available. Please try again.",
+      "invalid_host": "Please enter a valid IP address or hostname.",
+      "invalid_port": "Please enter a valid UDP port (1-65535)."
+    },
+    "abort": {
+      "already_configured": "This Tylö device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure steam shower",
+        "description": "Configure the connection, LED driver and maintenance interval.",
+        "data": {
+          "host": "Host / IP address",
+          "name": "Name",
+          "experimental_aroma": "Experimental: enable steam aroma controls (Eucalyptus test)",
+          "debug_recording": "Debug recording (captures UDP traffic for troubleshooting)",
+          "port": "UDP port",
+          "led_driver": "LED driver for the additional light",
+          "maintenance_interval_days": "Maintenance interval (days)"
+        },
+        "data_description": {
+          "led_driver": "Select a connected driver. Clear the field to remove the link.",
+          "maintenance_interval_days": "Leave empty or enter 0 to disable tracking. The interval starts when first enabled."
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter the local address of the Elite panel.",
+      "invalid_port": "Enter a UDP port between 1 and 65535.",
+      "invalid_led_driver": "Select the enabled light or switch entity that controls the LED driver.",
+      "invalid_interval": "Enter a whole number of calendar days."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tank_water_temperature": {
+        "name": "Tank water temperature"
+      },
+      "system_runtime": {
+        "name": "Total operating time"
+      },
+      "tank_water_level": {
+        "name": "Tank water level",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "undetermined": "Unknown"
+        }
+      },
+      "operating_state": {
+        "name": "Operating state",
+        "state": {
+          "off": "Off",
+          "steam": "Steaming",
+          "standby": "Standby",
+          "drying": "Drying",
+          "cleaning": "Cleaning",
+          "descaling": "Descaling"
+        }
+      },
+      "cleanup_count": {
+        "name": "Cleaning count"
+      },
+      "error_log": {
+        "name": "Error log",
+        "state_attributes": {
+          "entries": {
+            "name": "Entries"
+          }
+        }
+      },
+      "next_maintenance": {
+        "name": "Next maintenance"
+      }
+    },
+    "light": {
+      "main_light": {
+        "name": "Main light"
+      },
+      "aux_light": {
+        "name": "Additional light"
+      },
+      "external_light": {
+        "name": "Additional LED driver"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "panel_light": {
+        "name": "Panel additional light"
+      },
+      "maintenance_due": {
+        "name": "Maintenance due"
+      }
+    },
+    "button": {
+      "mark_serviced": {
+        "name": "Maintenance completed"
+      }
+    }
+  },
+  "exceptions": {
+    "led_driver_unavailable": {
+      "message": "The selected LED driver is unavailable."
+    }
+  }
+}
