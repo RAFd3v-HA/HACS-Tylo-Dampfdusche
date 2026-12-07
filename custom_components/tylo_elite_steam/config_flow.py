@@ -35,13 +35,13 @@ from .storage import EndpointStore
 _LOGGER = logging.getLogger(__name__)
 
 UDP_DISCOVERY_TIMEOUT = 10.0  # seconds to listen for broadcast
+# Fallback for manual setup when the controller did not advertise its port.
+DEFAULT_MANUAL_CONTROL_PORT = 34430
 
 UUID_RE = re.compile(
     rb"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
 )
 
-# Fallback port shown in UI when discovery has no data.
-# Note: the controller picks a dynamic control/telemetry UDP port and it may change after reboot.
 # UI field name (user-friendly) -> stored key in entry (backward compatible)
 EXPERIMENTAL_AROMA_KEY = "experimental_aroma"
 
@@ -345,8 +345,7 @@ class TyloSaunaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             else "Tylö Dampfdusche Lokal"
         )
 
-        # Try the discovery port when no controller-specific port has been found yet.
-        port_field = vol.Required("port", default=hinted_port or UDP_DISCOVERY_PORTS[0])
+        port_field = vol.Required("port", default=hinted_port or DEFAULT_MANUAL_CONTROL_PORT)
         schema = vol.Schema(
             {
                 vol.Required("host", default=hinted_host): str,
@@ -447,7 +446,7 @@ class TyloSaunaOptionsFlowHandler(config_entries.OptionsFlowWithReload):
         schema = vol.Schema(
             {
                 vol.Required("host", default=current.get("host", "")): str,
-                vol.Required("port", default=current.get("port", UDP_DISCOVERY_PORTS[0])): int,
+                vol.Required("port", default=current.get("port", DEFAULT_MANUAL_CONTROL_PORT)): int,
                 vol.Optional("name", default=current.get("name", "Tylö Dampfdusche Lokal")): str,
                 vol.Optional(
                     EXPERIMENTAL_AROMA_KEY,
